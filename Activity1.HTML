@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Map and Arrange an Array</title>
+</head>
+<body>
+
+  <h2>Map and Arrange an Array</h2>
+
+  <p>Enter numbers separated by commas:</p>
+  <input id="arrayInput" type="text">
+
+  <p>Multiply each number by:</p>
+  <input id="mapValue" type="number">
+
+  <br><br>
+  <button onclick="processArray()">Process</button>
+
+  <p id="original"></p>
+  <p id="mapped"></p>
+  <p id="ascending"></p>
+  <p id="descending"></p>
+
+  <script>
+    function processArray() {
+      let input = document.getElementById("arrayInput").value;
+      let mapValue = Number(document.getElementById("mapValue").value);
+
+      let array = input.split(",").map(Number);
+
+      let mappedArray = array.map(num => num * mapValue);
+
+      let asc = [...mappedArray].sort((a, b) => a - b);
+      let desc = [...mappedArray].sort((a, b) => b - a);
+
+      document.getElementById("original").innerHTML = "Original Array: " + array;
+      document.getElementById("mapped").innerHTML = "Mapped Array: " + mappedArray;
+      document.getElementById("ascending").innerHTML = "Ascending Order: " + asc;
+      document.getElementById("descending").innerHTML = "Descending Order: " + desc;
+    }
+  </script>
+
+</body>
+</html>
